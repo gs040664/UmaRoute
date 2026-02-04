@@ -1,199 +1,263 @@
+// UI Elements
+const statusIndicator = document.getElementById('status-indicator');
+const adapterNameDisplay = document.getElementById('adapter-name');
+const adapterIpDisplay = document.getElementById('adapter-ip');
+const adapterGatewayDisplay = document.getElementById('adapter-gateway');
+const adapterSelectContainer = document.getElementById('adapter-select-container');
 const adapterSelect = document.getElementById('adapter-select');
-const metricDisplay = document.getElementById('metric-display');
-const gatewayDisplay = document.getElementById('gateway-display');
-const isolationToggle = document.getElementById('isolation-toggle');
-const btnApply = document.getElementById('btn-apply');
-const btnReset = document.getElementById('btn-reset');
-const statusDiv = document.getElementById('status-bar');
-const serverList = document.getElementById('server-list');
 
+const btnStart = document.getElementById('btn-start');
+const btnStop = document.getElementById('btn-stop');
+const btnReset = document.getElementById('btn-reset');
+const btnRefresh = document.getElementById('btn-refresh');
+
+const statusText = document.getElementById('status-text');
+const spinner = document.getElementById('spinner');
+
+// State
 let adapters = [];
 let currentAdapter = null;
+let isAutoDetectDone = false;
 let isFirstLoad = true;
 
+// Init
 async function init() {
-    try {
-        if (isFirstLoad) status("正在掃描網路介面...");
+    setStatus("初始化中...", true);
+    await updateAdapters(true); // Force check on load
 
-        // Initial Load
-        const servers = await window.electronAPI.getServers();
-        renderServers(servers.umamusume);
-
-        await updateAdapters();
-
-        // Start polling every 3 seconds
-        setInterval(updateAdapters, 3000);
-
-        if (isFirstLoad) {
-            status("就緒");
-            isFirstLoad = false;
-        }
-    } catch (e) {
-        status("初始化失敗: " + e.message);
-    }
+    // No more polling
 }
 
-async function updateAdapters() {
+// Core Logic
+async function updateAdapters(forceCheckLocation = false) {
     try {
         const newAdapters = await window.electronAPI.getAdapters();
 
-        // Simple comparison to avoid re-rendering if nothing changed
-        // We compare specific fields that matter
+        // Check if basic list changed
         const isDifferent = JSON.stringify(newAdapters.map(a => ({ i: a.index, ip: a.ip, m: a.metric }))) !==
             JSON.stringify(adapters.map(a => ({ i: a.index, ip: a.ip, m: a.metric })));
 
-        if (isDifferent) {
-            // Save current selection
-            const savedInterfaceIndex = currentAdapter ? currentAdapter.index : null;
+        if (isDifferent || forceCheckLocation || !isAutoDetectDone) {
+            setStatus("正在掃描網路...", true);
 
+            // Parallel Location Check
+            // We do this if forced (Manual Refresh) OR if not done yet
+            if (forceCheckLocation || !isAutoDetectDone) {
+                // Only check connected adapters with gateway
+                const candidates = newAdapters.filter(a => a.gateway);
+
+                // Run checks in parallel
+                await Promise.all(candidates.map(async (a) => {
+                    const loc = await window.electronAPI.getIpLocation(a.ip);
+                    if (loc === 'JP') {
+                        a.isJapan = true;
+                        console.log(`Japan IP Detected: ${a.name}`);
+                    }
+                }));
+                // Merge flag back to main list
+                candidates.forEach(c => {
+                    const match = newAdapters.find(n => n.index === c.index);
+                    if (match) match.isJapan = c.isJapan;
+                });
+            }
+
+            // Update State
+            const savedIndex = currentAdapter ? currentAdapter.index : null;
             adapters = newAdapters;
-            renderAdapters();
 
-            // Restore selection if it still exists
-            if (savedInterfaceIndex) {
-                const foundIdx = adapters.findIndex(a => a.index === savedInterfaceIndex);
-                if (foundIdx !== -1) {
-                    adapterSelect.value = foundIdx;
-                    currentAdapter = adapters[foundIdx];
-                    // Update display values in case metric/gateway changed
-                    updateAdapterDisplay();
+            // Find JP Adapter
+            const jpAdapter = adapters.find(a => a.isJapan);
+
+            // Logic:
+            // 1. If JP adapter found & no current selection => Auto Select & Hide Menu
+            // 2. If current selection exists => Keep it
+            // 3. Else => Show Menu
+
+            if (jpAdapter && !currentAdapter) {
+                currentAdapter = jpAdapter;
+                isAutoDetectDone = true;
+                setStatus("已自動連接至日本 VPN", false);
+                toggleSelector(false); // Hide selector
+            } else if (savedIndex) {
+                const found = adapters.find(a => a.index === savedIndex);
+                if (found) {
+                    currentAdapter = found;
+                    // Preserve JP flag if re-detected
+                    if (found.isJapan) toggleSelector(false);
+                    else toggleSelector(true);
                 } else {
-                    // Selected adapter is gone
                     currentAdapter = null;
-                    adapterSelect.value = "";
-                    resetDisplay();
+                    toggleSelector(true);
                 }
             } else {
-                // If no adapter was selected, or if the selected adapter is gone, reset display
-                resetDisplay();
+                if (jpAdapter) {
+                    // If we found one after refresh but we didn't auto-switch (maybe logic change?)
+                    // Let's suggest it
+                    adapterSelect.value = jpAdapter.index;
+                    currentAdapter = jpAdapter;
+                    toggleSelector(false);
+                } else {
+                    toggleSelector(true); // No selection, show menu
+                }
             }
+
+            renderSelector();
+            updateDashboard();
+            if (!isAutoDetectDone) setStatus("就緒", false);
+            else setStatus("就緒", false);
+        } else {
+            setStatus("就緒", false);
         }
     } catch (e) {
-        console.error("Auto-update failed:", e);
+        console.error(e);
+        setStatus("更新失敗", false);
     }
 }
 
-function renderServers(servers) {
-    serverList.innerHTML = servers.map(s => `<li>🟢 ${s.desc} (${s.ip}/${s.mask})</li>`).join('');
-}
+// Refresh
+btnRefresh.addEventListener('click', () => {
+    updateAdapters(true); // Force location check
+});
 
-function renderAdapters() {
-    // Determine explicitly what was selected (by value) to preserve it visually if we didn't rebuild,
-    // but here we rebuild the options.
-    const currentValue = adapterSelect.value;
 
-    adapterSelect.innerHTML = '<option value="" disabled selected>請選擇 VPN 介面卡...</option>';
-    adapters.forEach((a, idx) => {
+function renderSelector() {
+    const currentVal = currentAdapter ? currentAdapter.index : "";
+    adapterSelect.innerHTML = '<option value="" disabled selected>請選擇 VPN...</option>';
+    adapters.forEach(a => {
         const option = document.createElement('option');
-        option.value = idx;
-        option.textContent = `${a.name} (${a.ip}) [Metric: ${a.metric}]`;
+        option.value = a.index;
+        const flag = a.isJapan ? '🇯🇵 ' : '';
+        option.textContent = `${flag}${a.name} (${a.ip})`;
         adapterSelect.appendChild(option);
     });
-    // Restore the previously selected value if it still exists
-    if (currentValue && adapterSelect.querySelector(`option[value="${currentValue}"]`)) {
-        adapterSelect.value = currentValue;
-    }
+    if (currentVal) adapterSelect.value = currentVal;
 }
 
-function updateAdapterDisplay() {
+function updateDashboard() {
     if (currentAdapter) {
-        metricDisplay.textContent = currentAdapter.metric;
-        // If gateway is null, show On-link
-        gatewayDisplay.textContent = currentAdapter.gateway || "On-link (0.0.0.0)";
+        const flag = currentAdapter.isJapan ? '🇯🇵 ' : '';
+        adapterNameDisplay.textContent = `${flag}${currentAdapter.name}`;
+        adapterIpDisplay.textContent = currentAdapter.ip;
+        adapterGatewayDisplay.textContent = currentAdapter.gateway || "N/A";
 
-        // Only auto-check isolation on specific conditions or manual trigger? 
-        // Let's just update the toggle based on reality
-        // But avoid overriding user input if they are toggling it right now.
-        // For simplicity, we sync toggle with reality:
-        isolationToggle.checked = currentAdapter.metric >= 500;
-    } else {
-        resetDisplay();
-    }
-}
-
-function resetDisplay() {
-    metricDisplay.textContent = "-";
-    gatewayDisplay.textContent = "-";
-    isolationToggle.checked = false;
-}
-
-adapterSelect.addEventListener('change', (e) => {
-    currentAdapter = adapters[e.target.value];
-    updateAdapterDisplay();
-});
-
-isolationToggle.addEventListener('change', async (e) => {
-    if (!currentAdapter) {
-        e.target.checked = false;
-        return alert('請先選擇介面卡');
-    }
-
-    status("正在設定隔離模式...");
-    try {
-        await window.electronAPI.setIsolation(currentAdapter.name, e.target.checked);
-        status("隔離模式設定完成，正在重新整理網卡資訊...");
-        // Refresh adapters to show new metric
-        adapters = await window.electronAPI.getAdapters();
-        renderAdapters();
-        // Restore selection
-        const idx = adapters.findIndex(a => a.index === currentAdapter.index);
-        if (idx !== -1) {
-            adapterSelect.value = idx;
-            currentAdapter = adapters[idx];
-            metricDisplay.textContent = currentAdapter.metric;
+        // Update Status Indicator based on Metric and Routes (Inferred)
+        // This is a rough check. Real check would query routes.
+        if (currentAdapter.metric === 500) {
+            updateStatusIndicator('Split Routing Active', 'active');
+        } else if (currentAdapter.metric === 10) {
+            updateStatusIndicator('Global VPN Active', 'global');
+        } else {
+            updateStatusIndicator('Ready', '');
         }
-    } catch (err) {
-        status("錯誤: " + err);
-        e.target.checked = !e.target.checked; // Revert
+    } else {
+        adapterNameDisplay.textContent = "未選擇";
+        adapterIpDisplay.textContent = "-";
+        adapterGatewayDisplay.textContent = "-";
+        updateStatusIndicator('Idle', '');
     }
+}
+
+function updateStatusIndicator(text, cls) {
+    statusIndicator.textContent = text;
+    statusIndicator.className = 'status-indicator ' + cls;
+}
+
+function toggleSelector(show) {
+    if (show) adapterSelectContainer.classList.remove('hidden');
+    else adapterSelectContainer.classList.add('hidden');
+}
+
+function setStatus(msg, loading) {
+    statusText.textContent = msg;
+    if (loading) spinner.classList.add('show');
+    else spinner.classList.remove('show');
+}
+
+// Events
+adapterSelect.addEventListener('change', (e) => {
+    const idx = parseInt(e.target.value);
+    currentAdapter = adapters.find(a => a.index === idx);
+    updateDashboard();
 });
 
-btnApply.addEventListener('click', async () => {
-    if (!currentAdapter) return alert('請先選擇介面卡');
-    // If no gateway, use 0.0.0.0
-    const gateway = currentAdapter.gateway || "0.0.0.0";
-
-    status("正在寫入路由 (需要管理員權限)...");
+// START (Split)
+btnStart.addEventListener('click', async () => {
+    if (!currentAdapter) return alert("請先確認 VPN 已連接");
+    setStatus("正在啟動路由...", true);
     try {
-        await window.electronAPI.addRoutes(currentAdapter.index, gateway);
-        status("✅ 路由設定成功！流量應已導向 VPN。");
-    } catch (err) {
-        status("❌ 失敗: " + err);
-    }
-});
+        // 1. Enable IPv6 everywhere
+        for (const a of adapters) await window.electronAPI.setIPv6(a.index, true);
 
-btnReset.addEventListener('click', async () => {
-    status("正在執行完整還原...");
-    try {
-        // 1. Delete Static Routes
-        await window.electronAPI.deleteRoutes();
+        // 2. Set Metric 500
+        await window.electronAPI.setIsolation(currentAdapter.index, true);
 
-        // 2. Reset Metric (Disable Isolation) if adapter is selected
-        if (currentAdapter) {
-            status("正在重設網卡優先權 (Metric)...");
-            await window.electronAPI.setIsolation(currentAdapter.name, false);
-
-            // Update UI State
-            isolationToggle.checked = false;
-
-            // Refresh Adapter Info to show new metric
-            adapters = await window.electronAPI.getAdapters();
-            const idx = adapters.findIndex(a => a.index === currentAdapter.index);
-            if (idx !== -1) {
-                // Update current reference but keep selection
-                currentAdapter = adapters[idx];
-                metricDisplay.textContent = currentAdapter.metric;
+        // 3. Restore Gateways
+        for (const a of adapters) {
+            if (a.index !== currentAdapter.index && a.gateway) {
+                await window.electronAPI.addRoutes(a.index, a.gateway, [{ ip: "0.0.0.0", mask: "0.0.0.0", desc: "Local" }]);
             }
         }
 
-        status("✅ 還原完成：已清除路由並關閉隔離模式。其他程式現在可使用此 VPN。");
-    } catch (err) {
-        status("❌ 失敗: " + err);
+        // 4. Add Routes
+        const gateway = currentAdapter.gateway || "0.0.0.0";
+        await window.electronAPI.addRoutes(currentAdapter.index, gateway);
+
+        setStatus("✅ 路由模式啟動", false);
+        // Force refresh to update UI metric
+        setTimeout(updateAdapters, 500);
+    } catch (e) {
+        setStatus("錯誤: " + e.message, false);
     }
 });
 
-function status(msg) {
-    statusDiv.textContent = msg;
-}
+// STOP (Global)
+btnStop.addEventListener('click', async () => {
+    if (!currentAdapter) return alert("請先確認 VPN 已連接");
+    setStatus("正在切換全域模式...", true);
+    try {
+        // 1. Clean routes
+        await window.electronAPI.deleteRoutes();
+
+        // 2. Metric 10
+        await window.electronAPI.setIsolation(currentAdapter.index, false);
+
+        // 3. Force Global Route
+        const gateway = currentAdapter.gateway || "0.0.0.0";
+        await window.electronAPI.addRoutes(currentAdapter.index, gateway, [{ ip: "0.0.0.0", mask: "0.0.0.0", desc: "Global" }]);
+
+        // 4. Block IPv6 & Demote
+        for (const a of adapters) {
+            if (a.index !== currentAdapter.index) {
+                if (a.gateway) await window.electronAPI.setIsolation(a.index, true);
+                await window.electronAPI.setIPv6(a.index, false);
+            }
+        }
+
+        setStatus("✅ 全域模式啟動 (IPv6 阻斷)", false);
+        setTimeout(updateAdapters, 500);
+    } catch (e) {
+        setStatus("錯誤: " + e.message, false);
+    }
+});
+
+// RESET
+btnReset.addEventListener('click', async () => {
+    setStatus("正在還原...", true);
+    try {
+        const freshList = await window.electronAPI.getAdapters();
+        for (const a of freshList) await window.electronAPI.setIPv6(a.index, true);
+
+        await window.electronAPI.deleteRoutes();
+
+        if (currentAdapter) {
+            await window.electronAPI.setIsolation(currentAdapter.index, false);
+        }
+
+        setStatus("✅ 設定已還原", false);
+        setTimeout(updateAdapters, 500);
+    } catch (e) {
+        setStatus("錯誤: " + e.message, false);
+    }
+});
 
 init();

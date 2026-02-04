@@ -22,9 +22,19 @@ class RouteService {
 
         const commands = [];
         routes.forEach(r => {
-            // Delete old route first just in case
-            commands.push(`route delete ${r.ip}`);
-            commands.push(`route add ${r.ip} mask ${r.mask} ${gateway} metric 1 if ${interfaceIndex}`);
+            // Special handling for Default Gateway (0.0.0.0)
+            if (r.ip === '0.0.0.0') {
+                // We cannot delete 0.0.0.0 globally as it kills internet.
+                // We try 'change' (if exists) AND 'add' (if not exists).
+                // Windows 'route change' updates metric if route exists on that interface/gateway.
+                // We run both; one will succeed, one might fail (safe to ignore).
+                commands.push(`route change ${r.ip} mask ${r.mask} ${gateway} metric 1 if ${interfaceIndex}`);
+                commands.push(`route add ${r.ip} mask ${r.mask} ${gateway} metric 1 if ${interfaceIndex}`);
+            } else {
+                // Standard routes: Delete global conflict, then add specific
+                commands.push(`route delete ${r.ip}`);
+                commands.push(`route add ${r.ip} mask ${r.mask} ${gateway} metric 1 if ${interfaceIndex}`);
+            }
         });
 
         const cmd = commands.join(' & ');
@@ -43,14 +53,17 @@ class RouteService {
     static async deleteRoutes(routes) {
         const commands = [];
         routes.forEach(r => {
-            commands.push(`route delete ${r.ip}`);
+            // In Windows, including the mask ensures the route is correctly identified for deletion
+            commands.push(`route delete ${r.ip} mask ${r.mask}`);
         });
 
         const cmd = commands.join(' & ');
 
         return new Promise((resolve, reject) => {
+            console.log("Executing Delete Command: ", cmd);
             sudo.exec(cmd, options, (error, stdout, stderr) => {
                 if (error) {
+                    console.error("Delete Routes Error:", error);
                     return reject(error);
                 }
                 resolve(stdout);
@@ -58,16 +71,38 @@ class RouteService {
         });
     }
 
-    static async setIsolationMode(interfaceName, enable) {
-        // Set metric to 500 if enable, else auto (usually around 15-50)
-        // netsh interface ip set interface "Ethernet" metric=500
-        const metric = enable ? 500 : "automatic";
-        const cmd = `netsh interface ip set interface "${interfaceName}" metric=${metric}`;
+    static async setIsolationMode(interfaceIndex, enable) {
+        // High metric (500) lowers priority, restoring to a very low value (e.g. 10)
+        const metricValue = enable ? 500 : 10;
+
+        // Use PowerShell with InterfaceIndex to avoid encoding issues with Chinese names (e.g., "區域連線")
+        const cmd = `powershell -Command "Set-NetIPInterface -InterfaceIndex ${interfaceIndex} -InterfaceMetric ${metricValue}"`;
 
         return new Promise((resolve, reject) => {
+            console.log(`Executing Isolation Command on Index ${interfaceIndex}: `, cmd);
             sudo.exec(cmd, options, (error, stdout, stderr) => {
                 if (error) {
+                    console.error("Set Isolation Error:", error);
                     return reject(error);
+                }
+                resolve(stdout);
+            });
+        });
+    }
+
+    static async setIPv6Status(interfaceIndex, enable) {
+        // enable = true (Allow IPv6), enable = false (Block IPv6)
+        // Use Piping from Get-NetAdapter to ensure we select by Index but apply to Binding
+        const boolStr = enable ? '$true' : '$false';
+        const cmd = `powershell -Command "Get-NetAdapter -InterfaceIndex ${interfaceIndex} | Set-NetAdapterBinding -ComponentID ms_tcpip6 -Enabled ${boolStr}"`;
+
+        return new Promise((resolve, reject) => {
+            console.log(`Setting IPv6 Status on Index ${interfaceIndex} to ${enable}: `, cmd);
+            sudo.exec(cmd, options, (error, stdout, stderr) => {
+                if (error) {
+                    console.error("Set IPv6 Error:", error);
+                    // Non-critical, resolve anyway but log
+                    return resolve(stdout);
                 }
                 resolve(stdout);
             });

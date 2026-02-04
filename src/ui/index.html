@@ -1,53 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
+
 <head>
     <meta charset="UTF-8">
-    <title>UmaRoute - 賽馬娘 VPN 路由工具</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UmaRoute</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';">
 </head>
+
 <body>
-    <div class="container">
-        <h1>🦄 UmaRoute</h1>
-        <p class="subtitle">賽馬娘專用路由管理工具</p>
-        
-        <div class="card">
-            <h2>VPN 介面卡設定</h2>
-            <div class="form-group">
-                <label for="adapter-select">選擇 VPN 網卡:</label>
-                <select id="adapter-select">
-                    <option value="" disabled selected>載入中...</option>
-                </select>
-            </div>
-            <div class="info-row">
-                <span>Metric: <strong id="metric-display">-</strong></span>
-                <span>Gateway: <strong id="gateway-display">-</strong></span>
-            </div>
-            
-            <div class="toggle-group">
-                <label class="switch">
-                    <input type="checkbox" id="isolation-toggle">
-                    <span class="slider round"></span>
-                </label>
-                <span class="label-text">流量隔離模式 (Metric = 500)</span>
-            </div>
-            <p class="hint">開啟後，電腦其他流量（YouTube, 網頁）將不會走此 VPN。</p>
-        </div>
-
-        <div class="card">
-            <h2>路由規則</h2>
-            <p>將以下伺服器流量導向至選定的 VPN:</p>
-            <ul id="server-list">
-                <!-- Populated by JS -->
-            </ul>
-
-            <div class="actions">
-                <button id="btn-apply" class="btn primary">🚀 啟用路由 (Add Route)</button>
-                <button id="btn-reset" class="btn secondary">❌ 還原設定 (Delete Route)</button>
-            </div>
-        </div>
-
-        <div id="status-bar">就緒</div>
+    <div class="header">
+        <h1>UmaRoute</h1>
+        <button id="btn-refresh" class="btn-refresh-icon" title="重新掃描">🔄</button>
     </div>
+
+    <div class="dashboard">
+        <!-- Status Card -->
+        <div class="card status-card">
+            <div id="status-indicator" class="status-indicator">Ready</div>
+            <div class="current-adapter-info">
+                <span id="adapter-name">正在掃描...</span>
+            </div>
+            <div class="ip-info">
+                IP: <span id="adapter-ip">-</span> | Gateway: <span id="adapter-gateway">-</span>
+            </div>
+        </div>
+
+        <!-- Manual Selection (Hidden if auto-detected) -->
+        <div id="adapter-select-container" class="card hidden">
+            <h3 style="margin-bottom:10px; font-size: 0.9rem; color: #aaa;">手動選擇 VPN 介面卡</h3>
+            <select id="adapter-select">
+                <option value="" disabled selected>掃描中...</option>
+            </select>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-grid">
+            <button id="btn-start" class="action-btn btn-start">
+                <span class="btn-title">🚀 啟動路由 (Split)</span>
+                <span class="btn-desc">僅遊戲流量走 VPN • IPv6 暢通</span>
+            </button>
+            <button id="btn-stop" class="action-btn btn-stop">
+                <span class="btn-title">🔒 關閉路由 (Global)</span>
+                <span class="btn-desc">全域 VPN • 阻斷 IPv6</span>
+            </button>
+            <button id="btn-reset" class="action-btn btn-reset">
+                <span class="btn-title">❌ 還原設定</span>
+                <span class="btn-desc">恢復初始狀態</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <div id="spinner" class="spinner"></div>
+        <span id="status-text">初始化中...</span>
+    </div>
+
     <script src="renderer.js"></script>
 </body>
+
 </html>

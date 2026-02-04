@@ -69,15 +69,23 @@ ipcMain.handle('get-servers', () => {
     return GameServers;
 });
 
-ipcMain.handle('add-routes', async (event, { adapterIndex, gateway }) => {
-    // Add Cygames routes
-    return await RouteService.addRoutes(GameServers.umamusume, gateway, adapterIndex);
+ipcMain.handle('add-routes', async (event, { adapterIndex, gateway, customRoutes }) => {
+    const routes = customRoutes || GameServers.umamusume;
+    return await RouteService.addRoutes(routes, gateway, adapterIndex);
 });
 
 ipcMain.handle('delete-routes', async () => {
     return await RouteService.deleteRoutes(GameServers.umamusume);
 });
 
-ipcMain.handle('set-isolation', async (event, { adapterName, enable }) => {
-    return await RouteService.setIsolationMode(adapterName, enable);
+ipcMain.handle('set-isolation', async (event, { adapterIndex, enable }) => {
+    return await RouteService.setIsolationMode(adapterIndex, enable);
+});
+
+ipcMain.handle('set-ipv6', async (event, { adapterIndex, enable }) => {
+    return await RouteService.setIPv6Status(adapterIndex, enable);
+});
+
+ipcMain.handle('get-ip-location', async (event, ip) => {
+    return await NetworkHelper.getIpLocation(ip);
 });

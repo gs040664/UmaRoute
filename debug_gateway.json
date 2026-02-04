@@ -1,0 +1,461 @@
+﻿{
+    "InterfaceIndex":  4,
+    "IPv4DefaultGateway":  [
+                               {
+                                   "CimClass":  {
+                                                    "CimSuperClassName":  "CIM_NextHopRoute",
+                                                    "CimSuperClass":  {
+                                                                          "CimSuperClassName":  "CIM_ManagedElement",
+                                                                          "CimSuperClass":  {
+                                                                                                "CimSuperClassName":  null,
+                                                                                                "CimSuperClass":  null,
+                                                                                                "CimClassProperties":  "Caption Description ElementName InstanceID",
+                                                                                                "CimClassQualifiers":  "Abstract = True locale = 1033 UMLPackagePath = \"CIM::Core::CoreElements\"",
+                                                                                                "CimClassMethods":  "",
+                                                                                                "CimSystemProperties":  "Microsoft.Management.Infrastructure.CimSystemProperties"
+                                                                                            },
+                                                                          "CimClassProperties":  [
+                                                                                                     "Caption",
+                                                                                                     "Description",
+                                                                                                     "ElementName",
+                                                                                                     "InstanceID",
+                                                                                                     "AdminDistance",
+                                                                                                     "DestinationAddress",
+                                                                                                     "IsStatic",
+                                                                                                     "RouteMetric",
+                                                                                                     "TypeOfRoute = 3"
+                                                                                                 ],
+                                                                          "CimClassQualifiers":  [
+                                                                                                     "UMLPackagePath = \"CIM::Network::Routes\"",
+                                                                                                     "locale = 1033"
+                                                                                                 ],
+                                                                          "CimClassMethods":  [
+
+                                                                                              ],
+                                                                          "CimSystemProperties":  {
+                                                                                                      "Namespace":  "ROOT/StandardCimv2",
+                                                                                                      "ServerName":  "XIN_58696E",
+                                                                                                      "ClassName":  "CIM_NextHopRoute",
+                                                                                                      "Path":  null
+                                                                                                  }
+                                                                      },
+                                                    "CimClassProperties":  [
+                                                                               {
+                                                                                   "Name":  "Caption",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "MaxLen = 64",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "Description",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "ElementName",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "InstanceID",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, Key, NullValue",
+                                                                                   "Qualifiers":  "key = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "AdminDistance",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  4,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "DestinationAddress",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "IsStatic",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  1,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "RouteMetric",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  4,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "TypeOfRoute",
+                                                                                   "Value":  3,
+                                                                                   "CimType":  4,
+                                                                                   "Flags":  "Property",
+                                                                                   "Qualifiers":  "ValueMap = ...",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "AddressFamily",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  4,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True ValueMap = ...",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "CompartmentId",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  6,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "DestinationPrefix",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "InterfaceAlias",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "InterfaceIndex",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  6,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "InterfaceMetric",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  6,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "NextHop",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "PreferredLifetime",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  13,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "read = True write = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "Protocol",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  4,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True ValueMap = ...",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "Publish",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  2,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "read = True ValueMap = ... write = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "State",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  2,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True ValueMap = ...",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "Store",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  2,
+                                                                                   "Flags":  "Property, ReadOnly, NullValue",
+                                                                                   "Qualifiers":  "read = True ValueMap = ...",
+                                                                                   "ReferenceClassName":  null
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "ValidLifetime",
+                                                                                   "Value":  null,
+                                                                                   "CimType":  13,
+                                                                                   "Flags":  "Property, NullValue",
+                                                                                   "Qualifiers":  "read = True write = True",
+                                                                                   "ReferenceClassName":  null
+                                                                               }
+                                                                           ],
+                                                    "CimClassQualifiers":  [
+                                                                               {
+                                                                                   "Name":  "UMLPackagePath",
+                                                                                   "Value":  "CIM::Network::Routes",
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "EnableOverride, ToSubclass"
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "ClassVersion",
+                                                                                   "Value":  "1.0.0",
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "EnableOverride, ToSubclass"
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "dynamic",
+                                                                                   "Value":  true,
+                                                                                   "CimType":  1,
+                                                                                   "Flags":  "EnableOverride, ToSubclass"
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "locale",
+                                                                                   "Value":  1033,
+                                                                                   "CimType":  7,
+                                                                                   "Flags":  "EnableOverride, Restricted"
+                                                                               },
+                                                                               {
+                                                                                   "Name":  "provider",
+                                                                                   "Value":  "nettcpip",
+                                                                                   "CimType":  14,
+                                                                                   "Flags":  "EnableOverride, ToSubclass"
+                                                                               }
+                                                                           ],
+                                                    "CimClassMethods":  [
+                                                                            {
+                                                                                "Name":  "Create",
+                                                                                "ReturnType":  6,
+                                                                                "Parameters":  "Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod",
+                                                                                "Qualifiers":  "implemented = True static = True"
+                                                                            },
+                                                                            {
+                                                                                "Name":  "Find",
+                                                                                "ReturnType":  6,
+                                                                                "Parameters":  "Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod Microsoft.Management.Infrastructure.Internal.Data.CimMethodParameterDeclarationOfMethod",
+                                                                                "Qualifiers":  "implemented = True static = True"
+                                                                            }
+                                                                        ],
+                                                    "CimSystemProperties":  {
+                                                                                "Namespace":  "root/StandardCimv2",
+                                                                                "ServerName":  "XIN_58696E",
+                                                                                "ClassName":  "MSFT_NetRoute",
+                                                                                "Path":  null
+                                                                            }
+                                                },
+                                   "CimInstanceProperties":  [
+                                                                 {
+                                                                     "Name":  "Caption",
+                                                                     "Value":  null,
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, NotModified, NullValue",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "Description",
+                                                                     "Value":  null,
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, NotModified, NullValue",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "ElementName",
+                                                                     "Value":  null,
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, NotModified, NullValue",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "InstanceID",
+                                                                     "Value":  ":8:8:8:9:55\u003e55;:8\u003c;;8\u003c?\u003e8\u003c?\u003e55;",
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, Key, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "AdminDistance",
+                                                                     "Value":  null,
+                                                                     "CimType":  4,
+                                                                     "Flags":  "Property, NotModified, NullValue",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "DestinationAddress",
+                                                                     "Value":  null,
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, NotModified, NullValue",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "IsStatic",
+                                                                     "Value":  null,
+                                                                     "CimType":  1,
+                                                                     "Flags":  "Property, NotModified, NullValue",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "RouteMetric",
+                                                                     "Value":  500,
+                                                                     "CimType":  4,
+                                                                     "Flags":  "Property, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "TypeOfRoute",
+                                                                     "Value":  3,
+                                                                     "CimType":  4,
+                                                                     "Flags":  "Property, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "AddressFamily",
+                                                                     "Value":  2,
+                                                                     "CimType":  4,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "CompartmentId",
+                                                                     "Value":  1,
+                                                                     "CimType":  6,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "DestinationPrefix",
+                                                                     "Value":  "0.0.0.0/0",
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "InterfaceAlias",
+                                                                     "Value":  "區域連線",
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "InterfaceIndex",
+                                                                     "Value":  4,
+                                                                     "CimType":  6,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "InterfaceMetric",
+                                                                     "Value":  10,
+                                                                     "CimType":  6,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "NextHop",
+                                                                     "Value":  "10.211.254.254",
+                                                                     "CimType":  14,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "PreferredLifetime",
+                                                                     "Value":  {
+                                                                                   "Ticks":  36000000000,
+                                                                                   "Days":  0,
+                                                                                   "Hours":  1,
+                                                                                   "Milliseconds":  0,
+                                                                                   "Minutes":  0,
+                                                                                   "Seconds":  0,
+                                                                                   "TotalDays":  0.041666666666666664,
+                                                                                   "TotalHours":  1,
+                                                                                   "TotalMilliseconds":  3600000,
+                                                                                   "TotalMinutes":  60,
+                                                                                   "TotalSeconds":  3600
+                                                                               },
+                                                                     "CimType":  13,
+                                                                     "Flags":  "Property, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "Protocol",
+                                                                     "Value":  3,
+                                                                     "CimType":  4,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "Publish",
+                                                                     "Value":  0,
+                                                                     "CimType":  2,
+                                                                     "Flags":  "Property, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "State",
+                                                                     "Value":  0,
+                                                                     "CimType":  2,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "Store",
+                                                                     "Value":  1,
+                                                                     "CimType":  2,
+                                                                     "Flags":  "Property, ReadOnly, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 },
+                                                                 {
+                                                                     "Name":  "ValidLifetime",
+                                                                     "Value":  {
+                                                                                   "Ticks":  36000000000,
+                                                                                   "Days":  0,
+                                                                                   "Hours":  1,
+                                                                                   "Milliseconds":  0,
+                                                                                   "Minutes":  0,
+                                                                                   "Seconds":  0,
+                                                                                   "TotalDays":  0.041666666666666664,
+                                                                                   "TotalHours":  1,
+                                                                                   "TotalMilliseconds":  3600000,
+                                                                                   "TotalMinutes":  60,
+                                                                                   "TotalSeconds":  3600
+                                                                               },
+                                                                     "CimType":  13,
+                                                                     "Flags":  "Property, NotModified",
+                                                                     "IsValueModified":  false
+                                                                 }
+                                                             ],
+                                   "CimSystemProperties":  {
+                                                               "Namespace":  "root/StandardCimv2",
+                                                               "ServerName":  "XIN_58696E",
+                                                               "ClassName":  "MSFT_NetRoute",
+                                                               "Path":  null
+                                                           }
+                               }
+                           ]
+}
